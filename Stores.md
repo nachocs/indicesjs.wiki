@@ -78,17 +78,65 @@ exactly the files that page touches. It keeps a list of paths confirmed
 ## SQLite
 
 Sub-indexes, the queries over them and entry records can be read from a
-SQLite database instead of `.db` and `.txt` files:
+SQLite database instead of the `.db` and `.txt` files. The text files stay
+the source of truth: the database is a copy built from them, and the pages
+come out the same either way.
+
+### 1. Build the database
+
+```bash
+npm run sqlite
+# or, for other folders:
+node tools/construir-sqlite.mjs <data folder> <database path>
+```
+
+By default it reads `data/` and writes `data/admin/sqlite/subindices.sqlite`.
+It builds into a temporary file and renames it at the end, so a running site
+never sees a half-built database. The rules follow the original engine:
+
+- every `<index>/<field>.db` becomes a sub-index, one row per `entry|value`
+  line;
+- a value is split on `~~` (multi-valued fields), and false values (`''` and
+  `'0'`) are not stored;
+- every `<index>/<number>.txt` becomes a record, byte for byte, with its
+  modification time;
+- `templates`, `claves`, `glosarios`, `textos`, `logs` and `admin` at the top
+  level are not indexes and are skipped.
+
+**Rebuild it whenever the files change.** The engine does not watch the
+files. With SQLite selected, what is in the database wins: an edited record
+or sub-index shows up only after the next `npm run sqlite`. What is not in
+the database (a record added since the last build, say) is still read from
+its file, but the sub-indexes will not list it until you rebuild.
+
+### 2. Select it
+
+In the example programs, add `--sqlite`:
+
+```bash
+node servidor.mjs --sqlite
+node ejemplo.mjs --sqlite individual.html libros 12
+```
+
+In your own code, open the database once per process and give it to every
+store:
 
 ```js
 import { abrirSubindicesSql } from './src/store/subindices-sqlite.js';
 
-const sql = abrirSubindicesSql('/datos/admin/sqlite/subindices.sqlite', {
-    raicesFuera: [['/otro/sitio/foros', 'foros']],   // trees outside the root, reached by symlink
+const sql = abrirSubindicesSql('data/admin/sqlite/subindices.sqlite', {
+    raiz: 'data',      // the data folder; by default, three levels above the database
     estricto: false,   // true: throw ErrorDatosDegradados instead of falling back to the files
+    raicesFuera: [['/otro/sitio/foros', 'foros']],   // trees outside the root, reached by symlink
 });
 new StoreFS({ ...opciones, subindicesSql: sql, consultasSql: sql, registrosSql: sql });
 ```
+
+The three options are independent: you can take only the sub-indexes from
+SQLite (`subindicesSql`) and keep reading records from the `.txt` files, for
+example. Leave them out, or pass `null`, to read the files.
+
+### How it behaves
 
 It never writes: the connection runs with `query_only`. It is not opened in
 SQLite's read-only mode, because the database uses WAL, and a read-only
@@ -96,10 +144,11 @@ connection cannot recreate the `-shm` file once the last connection has
 closed. A path that does not exist is refused, so that no empty database gets
 created. If the database is missing or fails, the store falls back to the
 files, unless `estricto` is set, and retries periodically.
-`sql.estado()` reports its health. The expected schema (`subindice`, `valor`,
-`registro`) is created in the tests: see `test/ayudas/consultas-datos.js`.
+`sql.estado()` reports its health, and `sql.cerrar()` closes it.
 
-This repository reads such a database but does not build one.
+`test/construir-sqlite.test.js` checks that every sub-index and record read
+from the database matches its file, and that every example template renders
+the same HTML both ways.
 
 ## Writing a store
 
