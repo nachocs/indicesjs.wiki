@@ -24,6 +24,8 @@ Esta wiki es la referencia de lo que ofrece el motor.
 - **[[Lenguaje de plantillas|Lenguaje-de-plantillas]]**: cómo se escribe una
   plantilla. Explica los marcadores `<<…>>`, la regla `0:`, los ámbitos, las
   capturas anidadas `(…)` y las plantillas en línea.
+- **[[Ejemplos]]**: ejemplos trabajados con su salida real, de una tarjeta de
+  producto a una portada, un feed y una instrucción propia.
 - **[[Instrucciones]]**: todas las instrucciones que entiende el motor, con
   sus argumentos.
 - **[[Rutinas de especial|Rutinas-de-especial]]**: las rutinas de texto que

@@ -2,6 +2,7 @@
 
 - [[Home]]
 - [[Template language|Template-language]]
+- [[Examples]]
 - [[Instructions]]
 - [[Especial routines|Especial-routines]]
 - [[JavaScript API|JavaScript-API]]
@@ -11,6 +12,7 @@
 
 - [[Inicio]]
 - [[Lenguaje de plantillas|Lenguaje-de-plantillas]]
+- [[Ejemplos]]
 - [[Instrucciones]]
 - [[Rutinas de especial|Rutinas-de-especial]]
 - [[API de JavaScript|API-de-JavaScript]]

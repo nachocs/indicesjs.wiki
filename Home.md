@@ -24,6 +24,8 @@ reference for what the engine offers.
 - **[[Template language|Template-language]]**: how a template is written.
   Covers `<<…>>` markers, the `0:` line rule, scopes, nested `(…)` captures
   and inline templates.
+- **[[Examples]]**: worked examples with their real output, from a product
+  card to a front page, a feed and your own instruction.
 - **[[Instructions]]**: every instruction the engine understands, with its
   arguments.
 - **[[Especial routines|Especial-routines]]**: the text routines behind
