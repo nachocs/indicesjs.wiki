@@ -31,6 +31,6 @@ words come up everywhere:
 | `subíndice` | a sub-index: a field indexed for lookups (`peliculas/genero.db`), value → entries |
 | `plantilla` | a template |
 | `instrucción` | an instruction: what goes inside `<<…>>` |
-| `ronda` | a render round (see [[JavaScript API|JavaScript-API]]) |
+| `ronda` | a render round (see [JavaScript API](JavaScript-API)) |
 | `sitio` | a site: what the deployment provides (environment, routines) |
 | `store` | the data source the engine reads from |

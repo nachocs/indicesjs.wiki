@@ -61,7 +61,7 @@ templates use it. A pure helper, when there is one, sits next to it in a
 | `<<limpiar:variable,tipo,array_pos;>>` | A grab bag of text transformations; `tipo` picks one. ⚠️ With a third argument it takes the n-th element of a multi-valued field, **before** looking at `tipo`. See the table below. |
 | `<<recortar:variable,numero,saltos,inicio;>>` | Strips HTML tags and cuts to N characters. |
 | `<<formato_fecha:campo,numero,formato;>>` | Formats a Unix date. In an explicit `formato`, parentheses stand for `<` and `>` so they do not clash with argument splitting. |
-| `<<especial:rutinas,variable,auxiliar;>>` | Passes a value through one or more text routines, chained with `\|` (`BBCode\|enlaces`). The routines come from the site: see [[Especial routines|Especial-routines]]. |
+| `<<especial:rutinas,variable,auxiliar;>>` | Passes a value through one or more text routines, chained with `\|` (`BBCode\|enlaces`). The routines come from the site: see [Especial routines](Especial-routines). |
 | `<<anotado:indice,entrada,contenido;>>` | Splits a text into paragraphs and adds "annotate" and "read annotations" icons after each one. Annotations live in the record's `anotaciones` field. |
 | `<<abecedario:variable,juego,minusculas;>>` | Writes a word as a strip of images, one per letter, from when titles were GIFs. |
 | `<<madre:variable;>>` | The first segment of a hierarchical category: `cine/dvd/accion` → `cine`. |

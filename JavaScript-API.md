@@ -15,7 +15,7 @@ const { html, rondas, ctx } = await renderizar({ store, plantilla: 'listado.html
 
 | Option | Meaning |
 |---|---|
-| `store` | where data comes from (see [[Stores]]) |
+| `store` | where data comes from (see [Stores](Stores)) |
 | `plantilla` | the template name, relative to the store's template directory |
 | `rec` | the starting `%rec` (default `{}`) |
 | `contexto` | the scopes, usually from `contextoDePagina` |
