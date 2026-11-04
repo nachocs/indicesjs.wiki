@@ -1,3 +1,5 @@
+*[Español](Lenguaje-de-plantillas)*
+
 A template is a text file, usually HTML, read **line by line**. Anything
 between `<<` and `>>` is a marker. The engine replaces it with a variable's
 value or with the output of an instruction.

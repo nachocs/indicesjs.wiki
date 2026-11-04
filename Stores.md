@@ -1,3 +1,5 @@
+*[Español](Stores-y-datos)*
+
 The store is the only part of the engine that knows where data comes from.
 Swapping it changes the data source without touching the engine.
 

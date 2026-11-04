@@ -1,3 +1,5 @@
+*[Español](Instrucciones)*
+
 Every instruction the engine registers, grouped by what it does. Signatures
 use the original argument names. An empty argument takes its default:
 `<<secuenciar:fila.html,libros,,,3;>>` skips two of them.

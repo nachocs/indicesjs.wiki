@@ -1,3 +1,5 @@
+*[Español](Inicio)*
+
 **Build a website out of HTML and text files.** You write ordinary HTML and
 put markers in it where the data goes: `<<titulo>>` for a field,
 `<<secuenciar:item.html,libros,12;>>` for "the twelve latest books".

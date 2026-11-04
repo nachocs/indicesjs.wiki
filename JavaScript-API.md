@@ -1,3 +1,5 @@
+*[Español](API-de-JavaScript)*
+
 There is no package entry point yet: import the modules directly from
 `src/`. Everything below runs unchanged in Node and in the browser, except the
 disk and SQLite stores.

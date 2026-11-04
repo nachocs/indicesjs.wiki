@@ -1,3 +1,5 @@
+*[Español](Rutinas-de-especial)*
+
 `<<especial:rutinas,variable,auxiliar;>>` passes a value through one or more
 named routines, chained with `|`:
 
