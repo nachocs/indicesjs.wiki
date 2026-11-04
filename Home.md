@@ -1,9 +1,21 @@
-IndicesJS is a port of **Indices**, a Perl template engine from 1998, to
-JavaScript. The same engine renders in Node against files on disk and in the
-browser against an HTTP store. Both produce the same HTML.
+**Build a website out of HTML and text files.** You write ordinary HTML and
+put markers in it where the data goes: `<<titulo>>` for a field,
+`<<secuenciar:item.html,libros,12;>>` for "the twelve latest books".
+IndicesJS fills them from records kept as plain text files. You don't need
+JavaScript, a database or a build step: if you can write HTML, you can build
+the site.
 
-This wiki documents what the engine offers. For installation and the design
-rationale, see the [README](https://github.com/nachocs/indicesjs#readme).
+It suits content sites with many records of a few kinds: catalogues,
+magazines, reviews, directories, product pages, forums. Edit a text file and
+the page changes on the next request. The same templates also render in the
+browser, with identical HTML.
+
+IndicesJS is a port of **Indices**, a Perl template engine from 1998 that
+still runs a real site. The
+[README](https://github.com/nachocs/indicesjs#readme) covers a complete
+example, how it compares with static site generators and CMSs, when it is
+*not* the right tool, and how to try it in two minutes. This wiki is the
+reference for what the engine offers.
 
 ## Pages
 
